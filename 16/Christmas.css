@@ -1,0 +1,83 @@
+body    {
+    border-width: 10px;
+    border-style: solid;
+    border-radius: 10px;
+    border-color: red;
+    padding: 50px;
+}
+
+.jokeanswer {
+    margin-top: 10px;
+    font-size: 20px;
+    font-family: Arial;
+    color: yellow;
+}
+
+h1  {
+    font-size: 60px;
+    font-family: Arial;
+    color: darkred;
+    border-width: 7px;
+    border-radius: 10px;
+    border-style: solid;
+    border-color: white;
+    padding-left: 35px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    background-color: white;
+}
+
+.paragraph1 {
+    margin-top: 75px;
+    font-size: 30px;
+    font-family: Arial;
+    color: darkgreen;
+    border-width: 5px;
+    border-radius: 5px;
+    padding-left: 35px;
+    border-style: solid;
+    border-color: white;
+    background-color: white;
+    
+}
+
+video {
+    height: 400px;
+    width: 500px;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background-image: url("pexels-nubikini-714899.jpg");
+    background-size: cover; 
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+h2  {
+    font-size: 40px;
+    font-family: Arial;
+    color: darkred;
+    border-width: 5px;
+    border-radius: 5px;
+    border-style: solid;
+    border-color: white;
+    padding-left: 35px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    margin-top: 70px;
+    background-color: white;
+}
+
+audio {
+    margin-bottom: 20px;
+    margin-top: 10px;
+    border-width: 5px;
+    border-color: white;
+    border-style: solid;
+    padding: 10px;
+    border-radius: 5px;
+    position: flex;
+    background-color: white;
+}
