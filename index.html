@@ -132,6 +132,43 @@ function showToast(msg) {
   toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
 }
 
+/* ---------- Behind-the-door content ---------- */
+// ok: true = page exists, false = page missing, null = still checking
+function setBehind(behind, day, ok) {
+  behind.textContent = "";
+  const name = document.createElement("strong");
+  name.className = "name";
+  name.textContent = students[day - 1];
+  if (ok === false) {
+    const x = document.createElement("span");
+    x.className = "x";
+    x.textContent = "✗";
+    x.title = "No page yet";
+    behind.append(x, name);
+    return;
+  }
+  const emoji = document.createElement("span");
+  emoji.className = "emoji";
+  emoji.textContent = emojis[day - 1];
+  behind.append(emoji, name);
+  if (ok === true) {
+    const link = document.createElement("a");
+    link.href = dayPageUrl(day);
+    link.textContent = "Open page →";
+    behind.appendChild(link);
+  }
+}
+
+// Does the day's page exist on the server?
+async function pageExists(url) {
+  try {
+    const res = await fetch(url, { method: "HEAD", cache: "no-store" });
+    return res.ok;
+  } catch (e) {
+    return false;
+  }
+}
+
 /* ---------- Build the doors ---------- */
 const grid = document.getElementById("grid");
 for (let day = 1; day <= 24; day++) {
@@ -172,6 +209,15 @@ for (let day = 1; day <= 24; day++) {
 
   cell.append(behind, door);
   grid.appendChild(cell);
+}
+
+// Check each day's page, then colour the door and fill in the link or red X.
+for (let day = 1; day <= 24; day++) {
+  pageExists(dayPageUrl(day)).then((ok) => {
+    const cell = grid.children[day - 1];
+    setBehind(cell.querySelector(".behind"), day, ok);
+    if (ok && canOpen(day)) cell.querySelector(".door").classList.add("ok");
+  });
 }
 </script>
 </body>
