@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Holiday Wreath</title>
+        <style>
+        * {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            color: red;
+        }
+
+        body {
+            background-image: url("reijotelaranta-nature-4687676_1920.jpg");
+        }
+
+        @keyframes colourfulAnimation {
+            0%, 100% {background-color: black;}
+            50%      {background-color: whitesmoke;}
+        }
+
+        @keyframes buttonAnimation {
+            0% {
+                background-color: aqua;
+                transform: scale(1);
+            }
+        
+            50% {
+                background-color: #7B8B3A;
+                transform: scale(1.2);
+            }
+        
+            100% {
+                background-color: aqua;
+                transform: scale(1);
+            }
+        }
+
+        .colourful {
+            background-color: black;
+            animation-name: colourfulAnimation;
+            animation-duration: 3s;
+            animation-iteration-count: infinite;
+        }
+
+        .button {
+            font-size: 60px;
+            padding: 20px;
+            border-radius: 20px;
+            background-color: aqua;
+            animation-name: buttonAnimation;
+            animation-duration: 6s;
+            animation-iteration-count: infinite;
+        }
+
+        .flying-image {
+            position: fixed;
+            width: 80px;
+            height: auto;
+            left: -100px;
+            z-index: 9999;
+            pointer-events: none;
+            animation:
+                flyAcross 5s linear forwards,
+                bobUpDown 1s ease-in-out infinite,
+                changeSize 5s infinite;
+        }
+
+        @keyframes flyAcross {
+            from {
+                left: -100px;
+            }
+            to {
+                left: 100vw;
+            }
+        }
+
+        @keyframes bobUpDown {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes changeSize {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(2);
+            }
+        }
+        </style>
+    <link rel="icon" type="image/jpeg" href="https://cdn.pixabay.com/photo/2014/10/05/09/50/christmas-ornament-474872_1280.jpg">
+    </head>
+    <body>
+        <h1 class="colourful">Advent Calendar Day 1</h1>
+        <img width="500pt" height="500pt" src="mysticsartdesign-wreath-3005547.png"> <br>
+        <audio controls><source src="1000 Handz - Chimez.mp3" type="audio/mp3"></audio> <br>
+        <button class="button" onclick="generateJoke()">Generate joke!</button>
+        <p style="font-size: 30px;" id="joke">Generate a joke first.</p>
+
+        <script src="1.js"></script>
+    </body>
+</html>
