@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<head>
+<title>Christmas Lighthouse</title>
+<link rel="stylesheet" href="calendar.css">
+</head>
+<body>
+<h1>Day 3</h1>
+<h1 style="color: rgb(0, 23, 128); font-size: 30px;"></h1>
+<p>What never eats Christmas dinner?
+The turkey—it's already stuffed!</p>
+<img src="pexels-sameerclicks-29678601 (1).jpg" alt="Image 1">
+<button id="start">Enter</button>
+<audio id="bgm" src="tunetank-christmas-347469.mp3" loop></audio>
+
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+
+
+</body>
+</html>
+<audio controls>
+<source src="audio.wav" type="audio/wav">
+</audio>
