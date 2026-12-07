@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+    <head>
+    
+        <link rel="javascript" href="calendar.js">
+        <link rel="stylesheet" href="calendar.css">
+        <title>Fairy Tale Advent Calendar</title> 
+    </head>
+    <body>
+        <script src="https://app.embed.im/snow.js" defer></script>
+        <div class="link">
+        <a href="index.html">Home</a>
+        </div>
+        <h1 style="color: #3d97ff; font-family: trebuchet ms; font-size: 50px; text-align: center;">
+            <b>Day 14</b>
+        </h1>
+        
+    <img src="castle.jpg">
+    <button id="start">Enter</button>
+<audio id="bgm" src="calendar.mp3" loop></audio>
+
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+    <div class="poo">
+<p style="color: #3d97ff; font-family: trebuchet ms; font-size: 20px; text-align: center;">
+      joke of the day:
+      
+      What do you call a kid who doesn't believe in Santa?
+      
+      A rebel without a Claus.
+</p>
+    </div>
+    
+    </body>
+</html>
