@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+    <html>
+        <head>
+            <title>Christmas quilt of stories</title>
+            <style>
+                @keyframes myAnimation {
+             0%   {background-color:red; left:0px; top:0px;}
+             50%  {background-color:rgb(0, 122, 0); left:200px; top:0px;}
+             100% {background-color:rgb(255, 255, 255); left:200px; top:200px;}
+                }
+                h1 {
+
+animation-name: myAnimation;
+  animation-duration: 4s;
+  animation-direction: alternate-reverse;
+  animation-iteration-count: infinite;
+}
+
+
+                h1 {
+                    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+                    text-decoration-line: underline;
+                    font-size: 45px;
+                    text-align: center;
+                    text-shadow: 1px 1px 2px rgb(248, 248, 248), 0 0 25px rgb(221, 0, 0), 0 0 5px rgb(2, 170, 38);
+                    color: #580000
+                }
+                p {
+                    font-family: 'Times New Roman', Times, serif;
+                    text-align: right;
+                }
+                body {
+                    background-color: rgb(0, 4, 24);
+                }
+                .Xbutton {
+                     background-color: red;
+                     border: 35px;
+                     color: rgb(0, 0, 0);
+                     padding: 90px 120px;
+                      text-align: center;
+                      text-decoration: none;
+                     display: inline-block;
+                     font-size: 35px;
+                     cursor: pointer;
+                     border-radius: 50px;
+                }
+                div {
+                    display: block;
+                }
+                .Xbutton:hover {
+                    background-color: #4CAF50;
+                     color: white;
+                }
+                img {
+                    width: 500px;
+                    height: 500px;
+                }
+                .game {
+                    position: absolute;
+                    top: 150px;
+                    right: 50px;
+                    width: 900px;
+                    height: 600px;
+                    background-color: green;
+                    border: 5px solid #d5a83d;
+                    border-radius: 25px;
+                    padding: 20px;
+                    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+                    box-sizing: border-box;
+                }
+
+
+                -- game css
+
+                .subtitle {
+                    font-size: 18px;
+                }
+
+                .grid {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 15px;
+                    margin: 25px auto;
+                }
+
+.card {
+    background: #fffaf0;
+    color: #173e30;
+    border: 4px solid #d5a83d;
+    border-radius: 15px;
+    padding: 2px 1px;
+    height: 50px;
+    width: 170px;
+    cursor: crosshair;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: scale(1.04);
+    background: #ffeab0;
+}
+
+.card.selected {
+    background: #ffdf70;
+    border-color: white;
+    transform: scale(1.05);
+}
+
+.card.matched {
+    background: #a6e5b2;
+    border-color: #fff;
+    cursor: default;
+    opacity: 0.8;
+}
+
+.picture {
+    display: block;
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+#message {
+    font-size: 21px;
+    color: #ffdf70;
+    min-height: 35px;
+    font-weight: bold;
+}
+
+button.restart {
+    background: #c52c35;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 18px;
+    cursor: pointer;
+    margin: 15px;
+}
+
+button.restart:hover {
+    background: #ed4850;
+}
+
+#score {
+    font-size: 20px;
+    color: #ffdf70;
+}
+
+@media(max-width: 450px) {
+    h1 { font-size: 27px; }
+    .card { padding: 12px 5px; font-size: 16px; }
+    .picture { font-size: 38px; }
+}
+
+.game body {
+    font-family: 'Trebuchet MS', sans-serif;
+    background: #e9f1e9;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.Xgame {
+    width: 100%;
+    max-width: 480px;
+    background: linear-gradient(#063b32, #11634b);
+    border: 5px solid #d5a83d;
+    border-radius: 25px;
+    padding: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    box-sizing: border-box;
+    display: block;
+    margin: auto auto auto auto;
+}
+
+.game h1 {
+    text-align: center;
+    font-size: 27px;
+    color: #ffdf70;
+}
+
+.game h2 {
+    text-align: center;
+    font-size: 19px;
+}
+
+.subtitle {
+    font-size: 14px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin: 15px auto;
+}
+
+
+.card.selected {
+    background: #ffdf70;
+}
+
+.card.matched {
+    background: #a6e5b2;
+    cursor: default;
+}
+
+.picture {
+    display: block;
+    font-size: 35px;
+    margin-bottom: 7px;
+}
+
+#message {
+    font-size: 16px;
+    color: #ffdf70;
+    min-height: 35px;
+    font-weight: bold;
+}
+
+#score {
+    font-size: 17px;
+    color: #ffdf70;
+}
+
+button.restart {
+    background: #c52c35;
+    color: white;
+    border: none;
+    padding: 11px 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+            </style>
+            
+        <body>
+            
+            <h1>
+                The Christmas Story Match Up!
+            </h1>
+            <p>
+                <a href="../index.html">Back to calendar</a>
+            </p>
+            <img src="Christmas tree.PNG" alt="Tree">
+            <div>
+            <element class="Xbutton">Play The Game!</element>
+
+            <div class="game">
+<h2>🎄 Christmas Story Match! 🎄</h2>
+
+<p class="subtitle">
+Welcome to the Christmas Advent Challenge!<br>
+Match each Christmas picture to its story.
+</p>
+
+<p id="score">Matches: 0 / 4</p>
+
+<h2>🎁 Choose a picture and find its story!</h2>
+
+<div class="grid" id="pictures"></div>
+
+<h2>📚 Christmas Stories</h2>
+
+<div class="grid" id="stories"></div>
+
+<p id="message">Let's play! Good luck! ⭐</p>
+
+<button class="restart" onclick="restartGame()">
+🔄 Play Again
+</button>
+            </div>
+
+<script>
+    
+const items = [
+    {
+        id: 1,
+        picture: "👶⭐🐑",
+        story: "The Christmas Story"
+    },
+    {
+        id: 2,
+        picture: "🚂❄️🎅",
+        story: "The Polar Express"
+    },
+    {
+        id: 3,
+        picture: "🎄💚🎁",
+        story: "How the Grinch Stole Christmas"
+    },
+    {
+        id: 4,
+        picture: "🩰🎄🎁",
+        story: "The Nutcracker"
+    }
+];
+
+let selected = null;
+let matches = 0;
+let locked = false;
+
+function shuffle(array) {
+    return [...array].sort(() => Math.random() - 0.5);
+}
+
+function createGame() {
+    const pictureBox = document.getElementById("pictures");
+    const storyBox = document.getElementById("stories");
+
+    pictureBox.innerHTML = "";
+    storyBox.innerHTML = "";
+
+    shuffle(items).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `<span class="picture">${item.picture}</span>`;
+        card.onclick = () => choose(card, item.id, "picture");
+        pictureBox.appendChild(card);
+    });
+
+    shuffle(items).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.textContent = item.story;
+        card.onclick = () => choose(card, item.id, "story");
+        storyBox.appendChild(card);
+    });
+}
+
+function choose(card, id, type) {
+    if (locked || card.classList.contains("matched")) return;
+
+    if (selected && selected.card === card) return;
+
+    if (!selected) {
+        selected = { card, id, type };
+        card.classList.add("selected");
+        document.getElementById("message").textContent =
+            "Great! Now find its matching card 🎄";
+        return;
+    }
+
+    if (selected.type === type) {
+        selected.card.classList.remove("selected");
+        selected = null;
+        card.classList.add("selected");
+        selected = { card, id, type };
+        return;
+    }
+
+    if (selected.id === id) {
+        selected.card.classList.remove("selected");
+        selected.card.classList.add("matched");
+        card.classList.add("matched");
+
+        matches++;
+        document.getElementById("score").textContent =
+            `Matches: ${matches} / 4`;
+
+        selected = null;
+
+        if (matches === 4) {
+            document.getElementById("message").textContent =
+                "🎉 HOORAY! You matched every Christmas story! 🎄";
+        } else {
+            document.getElementById("message").textContent =
+                "⭐ Correct! Well done!";
+        }
+    } else {
+        locked = true;
+        card.classList.add("selected");
+
+        document.getElementById("message").textContent =
+            "Not quite! Try another match ❤️";
+
+        const previous = selected.card;
+
+        setTimeout(() => {
+            previous.classList.remove("selected");
+            card.classList.remove("selected");
+            selected = null;
+            locked = false;
+        }, 850);
+    }
+}
+
+function restartGame() {
+    selected = null;
+    matches = 0;
+    locked = false;
+
+    document.getElementById("score").textContent =
+        "Matches: 0 / 4";
+
+    document.getElementById("message").textContent =
+        "Let's play! Good luck! ⭐";
+
+    createGame();
+}
+
+createGame();
+</script>
+
+        </body>
+        </head>
+    </html>
