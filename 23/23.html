@@ -1,0 +1,90 @@
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>𝓓𝓐𝓨 𝟐𝟑</title>
+    <link rel="icon" type="image/png" href="XMAS TREE.png">
+    <link rel="stylesheet" type="text/css" href="css.css">
+</head>
+<body>
+    <script src="https://app.embed.im/snow.js" defer></script>
+    <div class="heading">
+        <div>
+        <a href="index.html" target="_self">
+            <img class="back" style="width: 200px; height: auto;" src="BackButton.avif" alt="ReturnButton">
+        </a>
+        <h1 style="font-family: 'HeadingFont';">Day 23</h1>
+        <img class="headingimg" src="CartoonReindeer.png" alt="a reindeer">
+        </div>
+        <h1>A Woodland Creature Christmas</h1>
+        <p>Join the woodland creatures in their festive celebration! Throughout the season,
+             christmas creatures are aplenty! There's so much to explore outside you should
+            probably try!</p>
+    </div>
+    <div class="one">
+        <p>Play to be Jolly!</p>
+    </div>
+    <div class="audio"> 
+        <audio controls autoplay loop>
+            <source src="song1.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+    <div class="xmas-cracker-widget">
+  <input type="checkbox" id="xmas-cracker-toggle" class="xmas-cracker-toggle">
+  
+  <label for="xmas-cracker-toggle" class="xmas-cracker-box">
+    <div class="xmas-cracker-shape">
+      <span class="xmas-cracker-end-left"></span>
+      <span class="xmas-cracker-ribbon"></span>
+      <span class="xmas-cracker-middle"></span>
+      <span class="xmas-cracker-ribbon"></span>
+      <span class="xmas-cracker-end-right"></span>
+    </div>
+
+    <div class="xmas-cracker-joke">
+      <p>What do snowmen eat for breakfast?</p>
+      <strong>Frosted Flakes!</strong>
+    </div>
+  </label>
+    </div>
+    <div class="SFX">
+        <script>
+  function playSound(soundId) {
+    const audio = document.getElementById(soundId);
+    
+    if (audio) {
+      audio.currentTime = 0; // Rewinds to the start if clicked rapidly
+      audio.play();
+    }
+  }
+</script>
+        <h1>Woodland Creature Soundboard</h1>
+        <button type="button" class="sfx-btn" onclick="playSound('fox-sfx')">
+            <img src="Fox.jpg" alt="a fox">
+        </button>
+        <audio id="fox-sfx" src="FoxCall.mp3"></audio>
+
+        <button type="button" class="sfx-btn" onclick="playSound('cat-sfx')">
+            <img src="cat.jpg" alt="a cat">
+        </button>
+        <audio id="cat-sfx" src="CatMeow.mp3"></audio>
+
+        <button type="button" class="sfx-btn" onclick="playSound('robin-sfx')">
+            <img src="Robin.jpg" alt="a robin">
+        </button>
+        <audio id="robin-sfx" src="RobinSong.mp3"></audio>
+
+        <button type="button" class="sfx-btn" onclick="playSound('reindeer-sfx')">
+            <img src="Wolfgang-Hasselmann-Reindeer.jpg" alt="a reindeer">
+        </button>
+        <audio id="reindeer-sfx" src="ReindeerSnort.mp3"></audio>
+        <button type="button" class="sfx-btn" onclick="playSound('squirrel-sfx')">
+            <img src="Squirrel.jpg" alt="a squirrel">
+        </button>
+        <audio id="squirrel-sfx" src="SquirrelChitter.mp3"></audio>
+        <button type="button" class="sfx-btn" onclick="playSound('cattle-sfx')">
+            <img src="HighlandCattle.jpg" alt="a highland cattle">
+        </button>
+        <audio id="cattle-sfx" src="HighlandCattleMoo.mp3"></audio>
+    </div>
+</body>
+</html>
