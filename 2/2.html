@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title> Candy Submarine Escape</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+            background: #001b33;
+        }
+
+        /* YOUR ORIGINAL BACKGROUND */
+        #bgved {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: -1;
+        }
+
+        h1 {
+            text-shadow: 0 0 15px cyan;
+            margin: 12px;
+        }
+
+        #hud {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            font-size: 20px;
+            font-weight: bold;
+            text-shadow: 0 0 8px black;
+            margin: 10px;
+        }
+
+        canvas {
+            display: block;
+            width: min(95vw, 800px);
+            height: auto;
+            aspect-ratio: 800 / 500;
+            margin: 10px auto;
+            border: 3px solid cyan;
+            border-radius: 12px;
+            background: transparent;
+        }
+
+        button {
+            padding: 12px 22px;
+            margin: 5px;
+            border: none;
+            border-radius: 10px;
+            background: cyan;
+            color: #003044;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: white;
+        }
+
+        #instructions {
+            text-shadow: 0 0 8px black;
+        }
+    </style>
+</head>
+
+<body>
+
+    <video autoplay muted loop playsinline id="bgved">
+        <source src="chroma-keyed-video.webm" type="video/webm">
+    </video>
+
+    <h1>🚢 SUBMARINE Candy TREASURE HUNT</h1>
+
+    <div id="hud">
+        <span id="score">💎 Score: 0</span>
+        <span id="lives">Lives: 3</span>
+    </div>
+
+    <canvas id="game" width="800" height="500"></canvas>
+
+    <div>
+        <button onclick="restartGame()">🔄 Restart</button>
+    </div>
+
+    <p id="instructions">
+        Use WASD or ARROW KEYS to move your submarine!
+        <br>
+        Collect ornements and dodge the grinch!
+    </p>
+
+    <script>
+        const canvas = document.getElementById("game");
+        const ctx = canvas.getContext("2d");
+
+        // Load your submarine image
+        const subImage = new Image();
+        subImage.src = "sub.png";
+
+        // Keyboard controls
+        const keys = {};
+
+        document.addEventListener("keydown", function(e) {
+            const key = e.key.toLowerCase();
+
+            if ([
+                "arrowup", "arrowdown",
+                "arrowleft", "arrowright",
+                " "
+            ].includes(key)) {
+                e.preventDefault();
+            }
+
+            keys[key] = true;
+        });
+
+        document.addEventListener("keyup", function(e) {
+            keys[e.key.toLowerCase()] = false;
+        });
+
+        // Game variables
+        let score = 0;
+        let lives = 3;
+        let gameOver = false;
+        let frame = 0;
+
+        const sub = {
+            x: 100,
+            y: 230,
+            width: 75,
+            height: 42,
+            speed: 5
+        };
+
+        let rocks = [];
+        let pearls = [];
+
+        // Create underwater rocks
+        function createRock() {
+            rocks.push({
+                x: 830,
+                y: 30 + Math.random() * 440,
+                radius: 18 + Math.random() * 12,
+                speed: 3 + Math.random() * 2
+            });
+        }
+
+        // Create treasure
+        function createPearl() {
+            pearls.push({
+                x: 830,
+                y: 30 + Math.random() * 440,
+                radius: 11,
+                speed: 3
+            });
+        }
+
+        // Collision detection
+        function touching(circle, rect) {
+
+            const nearestX = Math.max(
+                rect.x,
+                Math.min(circle.x, rect.x + rect.width)
+            );
+
+            const nearestY = Math.max(
+                rect.y,
+                Math.min(circle.y, rect.y + rect.height)
+            );
+
+            const dx = circle.x - nearestX;
+            const dy = circle.y - nearestY;
+
+            return dx * dx + dy * dy <
+                circle.radius * circle.radius;
+        }
+
+        // Move submarine
+        function moveSub() {
+
+            if (keys["arrowup"] || keys["w"]) {
+                sub.y -= sub.speed;
+            }
+
+            if (keys["arrowdown"] || keys["s"]) {
+                sub.y += sub.speed;
+            }
+
+            if (keys["arrowleft"] || keys["a"]) {
+                sub.x -= sub.speed;
+            }
+
+            if (keys["arrowright"] || keys["d"]) {
+                sub.x += sub.speed;
+            }
+
+            // Keep submarine inside game
+            sub.x = Math.max(
+                0,
+                Math.min(canvas.width - sub.width, sub.x)
+            );
+
+            sub.y = Math.max(
+                0,
+                Math.min(canvas.height - sub.height, sub.y)
+            );
+        }
+
+        // Draw submarine
+        function drawSub() {
+
+            if (subImage.complete && subImage.naturalWidth > 0) {
+
+                ctx.drawImage(
+                    subImage,
+                    sub.x,
+                    sub.y,
+                    sub.width,
+                    sub.height
+                );
+
+            } else {
+
+                // Fallback if image isn't found
+                ctx.fillStyle = "orange";
+                ctx.beginPath();
+                ctx.ellipse(
+                    sub.x + 37,
+                    sub.y + 21,
+                    37,
+                    16,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+                ctx.fill();
+            }
+        }
+
+        // Draw rocks
+        function drawRocks() {
+
+            rocks.forEach(rock => {
+
+                ctx.fillStyle = "#657b89";
+
+                ctx.beginPath();
+                ctx.arc(
+                    rock.x,
+                    rock.y,
+                    rock.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+                ctx.strokeStyle = "#b4d2df";
+                ctx.lineWidth = 2;
+                ctx.stroke();
+            });
+        }
+
+        // Draw pearls
+        function drawPearls() {
+
+            pearls.forEach(pearl => {
+
+                ctx.shadowBlur = 18;
+                ctx.shadowColor = "cyan";
+
+                ctx.fillStyle = "white";
+
+                ctx.beginPath();
+                ctx.arc(
+                    pearl.x,
+                    pearl.y,
+                    pearl.radius,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+                ctx.shadowBlur = 0;
+            });
+        }
+
+        // Update game
+        function update() {
+
+            if (gameOver) return;
+
+            frame++;
+
+            moveSub();
+
+            if (frame % 85 === 0) {
+                createRock();
+            }
+
+            if (frame % 110 === 0) {
+                createPearl();
+            }
+
+            // Submarine hitbox is slightly smaller than image
+            const hitbox = {
+                x: sub.x + 9,
+                y: sub.y + 7,
+                width: sub.width - 18,
+                height: sub.height - 14
+            };
+
+            // Move rocks
+            rocks.forEach(rock => {
+
+                rock.x -= rock.speed;
+
+                if (touching(rock, hitbox)) {
+                    rock.hit = true;
+                    lives--;
+
+                    // Prevent repeated hits from the same rock
+                    if (lives <= 0) {
+                        gameOver = true;
+                    }
+                }
+            });
+
+            rocks = rocks.filter(rock =>
+                rock.x > -50 && !rock.hit
+            );
+
+            // Move and collect pearls
+            pearls.forEach(pearl => {
+
+                pearl.x -= pearl.speed;
+
+                if (touching(pearl, hitbox)) {
+                    pearl.collected = true;
+                    score += 10;
+                }
+            });
+
+            pearls = pearls.filter(pearl =>
+                pearl.x > -30 && !pearl.collected
+            );
+
+            // Update score
+            document.getElementById("score").textContent =
+                "💎 Score: " + score;
+
+            document.getElementById("lives").textContent =
+                "❤️ Lives: " + lives;
+        }
+
+        // Draw everything
+        function draw() {
+
+            ctx.clearRect(
+                0, 0, canvas.width, canvas.height
+            );
+
+            drawPearls();
+            drawRocks();
+            drawSub();
+
+            if (gameOver) {
+
+                ctx.fillStyle = "rgba(0,0,0,0.75)";
+                ctx.fillRect(0, 0, 800, 500);
+
+                ctx.fillStyle = "white";
+                ctx.textAlign = "center";
+
+                ctx.font = "bold 48px Arial";
+                ctx.fillText("GAME OVER!", 400, 220);
+
+                ctx.font = "25px Arial";
+                ctx.fillText(
+                    "Your score: " + score,
+                    400,
+                    270
+                );
+
+                ctx.font = "20px Arial";
+                ctx.fillText(
+                    "Press RESTART to play again",
+                    400,
+                    320
+                );
+            }
+        }
+
+        // Main game loop
+        function gameLoop() {
+
+            update();
+            draw();
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        // Restart game
+        function restartGame() {
+
+            score = 0;
+            lives = 3;
+            frame = 0;
+            gameOver = false;
+
+            sub.x = 100;
+            sub.y = 230;
+
+            rocks = [];
+            pearls = [];
+
+            document.getElementById("score").textContent =
+                "💎 Score: 0";
+
+            document.getElementById("lives").textContent =
+                "❤️ Lives: 3";
+        }
+
+        gameLoop();
+
+    </script>
+<button onclick="openBugReport()">🐛 Report a Bug</button>
+
+<div id="bugBox" style="display:none;">
+    <h2>🐛 Report a Bug</h2>
+
+    <textarea id="bugText"
+        placeholder="Describe the bug you found..."
+        rows="5"></textarea>
+
+    <br>
+
+    <button onclick="sendBug()">Send Report 📧</button>
+    <button onclick="closeBug()">Cancel</button>
+    
+</div>
+<a href="../index.html"> Calender Home Page</a>
+<style>
+    a{
+        float:left;
+        float:bottom;
+</style>
+    
+
+</body>
+</html>

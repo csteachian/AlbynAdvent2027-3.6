@@ -1,0 +1,200 @@
+h1 {
+    color: navy;
+    text-align: center;
+    font-size: 60px;
+    font-family: Arial;
+}
+
+p {
+    color:#f50000;
+    text-align: center;
+    font-size: 24px
+}
+
+img {
+    margin:auto;
+    display: block;
+    max-width: 50%
+    height: auto;
+}
+video{
+  
+}
+audio {
+    margin:auto;
+    display: block;
+}
+body {
+     background-image: linear-gradient(to bottom, rgb(0, 139, 173), rgb(181, 216, 245));
+}
+p {
+  text-align: left;
+  font-size: 16px;
+}
+#bgved {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+}
+#submarine {
+    position: fixed;
+    width: 300px;
+    top: 150px;
+    left: 20px;
+    transition: left 2s ease-in-out;
+}
+
+#submarine.swimming {
+    left: 110vw;
+}
+
+button {
+    padding: 15px;
+    background-color: red;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+}
+
+#submarine {
+    width: 150px;
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    transition: left 0.2s, top 0.2s;
+}
+
+button {
+    background-color: red;
+    color: white;
+    padding: 15px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 20px;
+    cursor: pointer;
+}
+height: auto;
+    position: relative;
+}
+#submarine {
+    width: 1px;
+    height: auto;
+    position: relative;
+.escape {
+    animation: swim 2s ease-in-out infinite;
+}
+#submarine {
+    width: 90px;
+    height: auto;
+    position: absolute;
+    top: 40%;
+    left: 50px;
+    z-index: 2;
+}
+
+.straight {
+    animation: forward 4s linear infinite;
+}
+
+@keyframes forward {
+    0% {
+        left: -100px;
+    }
+
+    100% {
+        left: 100%;
+    }
+}
+
+.circle {
+    animation: circles 3s linear infinite;
+}
+
+@keyframes circles {
+    0% {
+        transform: rotate(0deg) translateX(100px) rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg) translateX(100px) rotate(-360deg);
+    }
+}
+@keyframes swim {
+    0% {
+        transform: translateX(0) translateY(0);
+    }
+
+    50% {
+        transform: translateX(200px) translateY(-40px);
+    }
+
+    100% {
+        transform: translateX(0) translateY(0);
+    }
+   
+#submarine {
+    width: 90px;
+    height: auto;
+    position: absolute;
+    top: 40%;
+    left: 50px;
+    z-index: 5;
+}
+
+.straight {
+    animation: forward 4s linear infinite;
+}
+
+@keyframes forward {
+    from {
+        left: 0px;
+        top: 40%;
+    }
+    to {
+        left: calc(100% - 90px);
+        top: 40%;
+    }
+}
+
+.circle {
+    animation: circles 3s linear infinite;
+    transform-origin: center;
+}
+
+@keyframes circles {
+    from {
+        transform: rotate(0deg) translateX(100px);
+    }
+    to {
+        transform: rotate(360deg) translateX(100px);
+    }
+}
+ left: 50%;
+    transform: translate(-50%, -50%);
+    background: #003b59;
+    border: 3px solid cyan;
+    border-radius: 15px;
+    padding: 25px;
+    z-index: 100;
+    width: 300px;
+    box-shadow: 0 0 25px cyan;
+}
+
+#bugBox textarea {
+    width: 95%;
+    resize: vertical;
+    border-radius: 8px;
+    padding: 8px;
+}
+
+#bugBox h2 {
+    color: cyan;
+}
