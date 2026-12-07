@@ -1,0 +1,28 @@
+<html>
+<head> 
+    <link rel="stylesheet" href="christmas.css"
+</head>
+</head>
+<body> 
+	<p>Click This</p>
+	<button id="start">Enter</button>
+<audio id="bgm" src="christmas.mp3" loop></audio>
+
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+
+	    
+	<h1>8</h1>
+	<h2>December 8 - Polar Express Train</h2>
+	<img src="polarexpresstrain.PNG">
+	
+	<div>
+	 <p>welcome aboard the Polar Express Train,
+	

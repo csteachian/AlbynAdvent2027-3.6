@@ -1,0 +1,13 @@
+h1 {
+	font-size: 60px;
+    color: green;
+    font-family: Arial, Helvetica, sans-serif;
+}
+h2 { 
+    font-size: 60px;
+	color: red;
+	font-famiy: Arial, Helvetica, sans-serif;
+	background: green;
+}
+h3 { 
+    
