@@ -1,0 +1,70 @@
+h1{
+    text-align: center;
+    color:red ;
+    font-size: 100pt;
+    font-family: • 
+	• "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", sans-serif;
+
+}
+
+h2{
+    text-align: left;
+    color:red ;
+    font-size: 70pt ;
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+}
+
+
+ .div2{
+        font-size: 70pt ;
+ outline-style: dashed;
+    outline-width: thick;
+    outline-color: red;
+     background-image: url(snow.gif);
+     background-size: 100%;
+      border-radius: 15px;
+      margin-bottom: 50px;
+}
+
+img{
+    max-width: 130%;
+    outline: 10px;
+    outline-color: black;
+}
+
+body{
+    background-color: green;
+}
+
+p{
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    font-size: 35pt;
+    color: black;
+    display:block;
+    margin-left: 10px;
+    margin-bottom: 20px;
+    margin-top: 0;
+}
+
+h3{
+    font-size: 100pt;
+}
+
+h5{
+    color:black;
+    outline: 5px black;
+}
+ .buttonhome{
+    float: right;
+    float: top;
+    margin-left: 1400px;
+    margin-right: 35px;
+    display: block;
+ }
+
+  .imgtext{
+    float: auto;
+    margin-left: 400px;
+    margin-right: 0px;
+    display: block;
+  }

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+ <head>
+    <link rel="stylesheet" href="snowstyle.css">
+    <title>Day 24</title>
+    <link rel="home" a href="index.html">
+ </head>
+ <body>
+  <div class="div2" style="background-image: url=('celebrate.jpg.jpg');">
+  <h2>DAY 24 </h2>
+ 
+ <div><button style="padding: 40px; font-size: 45px; color:red" id="start">START MUSIC</button>
+  <a href="../index.html" class="buttonhome">Home</a>
+<audio id="bgm" src="snowdigger.mp3.mp3" loop></audio>
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+</div> 
+ <h1>Snowfield Archeology Dig Site</h1>
+ <div>
+  <img class="imgtext" src="christmastext.png" alt="christmas">
+  </div>
+
+<img style="margin-left: 20px; border-radius: 10px; border:5px red;" src="snowdig.jpg" alt="snowdig" /> 
+<img style="float: right; max-width: 31%; border-radius: 10px; margin-right: 20px;" src="snowshovel.jpg" alt="snowshovel" >
+</div>
+
+<div class="div2" style="background-color: green;"> 
+  <button id="jokebutton" style="padding: 40px; font-size: 45px; color:red; margin-left:10px;" onclick="revealText()">JOKE OF THE DAY</button>
+  <div id="joketext" style="display: none;">
+    <h5>How Much Did Santa's Sleigh Cost?</h5>
+    <p>nothing, it was on the house!</p>
+  </div>
+
+  <script>
+    function revealText() {
+      document.getElementById("jokebutton").style.display = "none";
+      document.getElementById("joketext").style.display = "block";
+    }
+  </script>
+</div>
+ </body>
+ </html>
