@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>"Day 20"</title>
+    <link rel="stylesheet" href="Christmas.css">
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      
+      background-image: url(christmasbackgroundimage.png);
+      color: white;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
+
+    
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none; 
+      z-index: 1;
+    }
+
+    
+    .content {
+      position: relative;
+      z-index: 2;
+      padding: 40px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  
+  <canvas id="snow-canvas"></canvas>
+
+  
+  
+  <script>
+    const canvas = document.getElementById('snow-canvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = canvas.width = window.innerWidth;
+    let height = canvas.height = window.innerHeight;
+
+    
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    
+    const snowflakeCount = 150; 
+    const snowflakes = [];
+
+    for (let i = 0; i < snowflakeCount; i++) {
+      snowflakes.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 3 + 1,      
+        speed: Math.random() * 1.5 + 0.5,   
+        wind: Math.random() * 0.5 - 0.25    
+      });
+    }
+
+    function drawSnow() {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+      ctx.beginPath();
+
+      for (const flake of snowflakes) {
+        ctx.moveTo(flake.x, flake.y);
+        ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+
+       
+        flake.y += flake.speed;
+        flake.x += flake.wind;
+
+        
+        if (flake.y > height) {
+          flake.y = -flake.radius;
+          flake.x = Math.random() * width;
+        }
+        
+        if (flake.x > width) flake.x = 0;
+        if (flake.x < 0) flake.x = width;
+      }
+
+      ctx.fill();
+      requestAnimationFrame(drawSnow);
+    }
+
+    drawSnow();
+  </script>
+
+</body>
+</html>
+
+    <p>CLICK THIS</p>
+    <button id="start">Enter</button>
+<audio id="bgm" src="christmasmusic.mp3" loop></audio>
+
+<script>
+  document.getElementById('start').addEventListener('click', async () => {
+    try {
+      await document.getElementById('bgm').play();
+    } catch (err) {
+      console.warn('Playback blocked:', err);
+    }
+  });
+</script>
+
+
+    <h1>20</h1>
+    <h2>DECEMBER 20TH - HOLIDAY FLOATING ISLAND</h2>
+   <img src="christmasimage.jpg">
+
+   <div>
+    <p>Welcome to our floating Christmas island, where the holiday spirit drifts right alongside the clouds! While you're here, I recommend gliding across the sky-high ice rink, browsing the twinkling market stalls for handmade gifts, or warming up with peppermint cocoa by the cliffside bonfire. You can also take a sleigh ride around the mossy peaks to watch the northern lights dance just below your feet, so bundle up, explore every snowy corner, and 
+        MERRY CHRISTMAS!</p>
+   </div>
+
+   <h3>JOKE OF THE DAY!!!</h3>
+   <h4>Why did E get a gift from Santa?</h4>
+
+   <h5>All the other letters were not-E.</h5>
+
+<a href="../index.html">Link back to home page</a>
+</body>
+</html>
+ 
