@@ -1,0 +1,40 @@
+h1 {
+    font-size: 100pt;
+    color: navy;
+    text-align: center;
+    font-family: "Mountains of Christmas", cursive;
+}
+h2 {
+    font-size: 50pt;
+    color: greenyellow;
+    text-align: center;
+}
+img {
+    width: 1000pt;
+    height: 500pt;
+    margin: auto;
+    display: block;
+    max-width: 100%;
+    border-style: solid;
+    border-width: 10px;
+    border-color: red;
+}
+body {
+    background: repeating-linear-gradient(90deg, red 0 50px, green 50px 100px);
+}
+video {
+    max-width: 100%;
+    max-height: 100%;
+    width: 90%;
+    height: 450px;
+    display: block;
+    margin: 20px auto;
+}
+
+#snow {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  min-width: 100%;
+  min-height: 100%;
+}
