@@ -1,0 +1,63 @@
+h1{
+    color:rgb(2, 156, 228);
+    font-size: 120pt;
+    text-align: center;
+    font-style: italic;
+}
+
+h2{
+    Color: white;
+    font-size: 64pt;
+    text-align: center;
+}
+body{
+    background-color:lightseagreen;
+}
+
+img{
+    width: 750px;
+    height: 450px;
+    float: left;
+    margin-right: 40pt;
+    padding: 10px;
+    border-radius: 20px;
+    background-color:aqua;
+    
+}
+
+#me{
+    background-color: darkblue;
+}
+
+#imgs{
+    float:left
+}
+
+h3{
+    Color:blue;
+    font-size: 25pt;
+    font-family: Impact;
+}
+
+h4{
+    color:aqua;
+    text-align: center;
+    margin-left: 500pt;
+    font-size: 30pt
+}
+
+a{
+    font-size:10pt;
+    float: left;
+    color:aqua;
+    margin-right:20px;
+}
+
+button{
+    float:right;
+}
+
+h6{
+    color:aqua;
+    float: right;
+}

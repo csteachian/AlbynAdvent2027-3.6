@@ -1,0 +1,48 @@
+<html>
+    <head>
+        <title>Icicle Cavern Orchestra</title>
+        <link rel="stylesheet" href="6.css">
+
+        <button id="start">Enter</button>
+        <audio id="bgm" src="Christmasmusic.mp3.mp3" loop></audio>
+
+        <script>
+        document.getElementById('start').addEventListener('click', async () => {
+         try {
+        await document.getElementById('bgm').play();
+        } catch (err) {
+        console.warn('Playback blocked:', err);
+        }
+  });
+</script>
+
+    </head>
+    <body>
+        <script src="https://app.embed.im/snow.js" defer></script>
+        <h6>Press the button Enter to play music(not the key)</h6>
+        <a href="../index.html" target="_blank">Back to Advent Calendar</a>
+        <div id="me">
+        <h1>Day 6</h1>
+        </div>
+
+        <h2>Icicle Cavern Orchestra</h2>
+        <img src="icicle cavern.jpg" alt="icicle cavern(no Orchestra)">
+        <h3>Welcome to the Icicle Cavern Orchestra where there is...</h3>
+        <h3>icicles and...</h3>
+        <h3> orchestra...</h3>
+        <h3> in a cavern</h3>
+        <h2>Joke of the Day!</h2>
+
+        <div id="me">
+        <h4>Joke: How does the Snowman get around at christmas</h4>
+        <h4>Answer: By Icilce</h4>
+        </div>
+
+        <img src="gingerbreadguy.jpg" alt="Gingerbread orechestra guy">
+
+        <div id="imgs">
+            
+
+        </div>
+    </body>
+</html>
