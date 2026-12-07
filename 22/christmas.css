@@ -1,0 +1,32 @@
+body {
+    background-image: url('village.jpg');
+    background-size: 2000px;
+    background-repeat: 10px; 
+    background-position: center;  
+    background-attachment: fixed; 
+  }
+  h1 {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+font-size: 50px;
+color: rgb(41, 152, 243);}
+h2 {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 50px;}
+p {
+text-align: center;
+}
+h3 {font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 25px;
+    color:red;
+    margin-top: 500px;
+    margin-right: 0px;
+  }
+h2{
+    color: rgb(41, 152, 243);
+    text-align: center;
+    margin-top: 100px;
+    margin-bottom: 0px;
+}
+audio{ 
+  margin-top: 0px;
+  margin-bottom: 200spx;
+  margin-left: 1500px;
+}
